@@ -195,7 +195,7 @@
         </nav>
         <h1>generide: Evolving Playable Roller Coasters for OpenRCT2</h1>
         <div class="topic-meta">
-          <span>Last updated: July 12, 2026</span>
+          <span>Last updated: December 30, 2026</span>
         </div>
         <div class="topic-tags">
           <span class="tag">Python</span>
@@ -212,6 +212,10 @@
         </p>
         <p>
           I grew up playing RollerCoaster Tycoon 2, and I started this project because I wanted to know whether I could write a program that designs new rides and gets them running in the game. Answering that meant working through a 1999-era binary file format, three-dimensional track geometry, the game's construction rules, approximate physics, and a genetic algorithm that has to produce something the game will accept.
+        </p>
+
+        <p>
+          <strong>December 2026 update:</strong> <a href="https://joshgarlitos.github.io/generide/">Try evolving a coaster in your browser</a> or <a href="https://joshgarlitos.github.io/generide/portfolio.html">follow the live project story</a>. The browser demo runs the search; the project journal tracks experiments and links to reproducible results. This note records the original approach and the progress since July.
         </p>
 
         <h2>Why generating a coaster is hard</h2>
@@ -255,18 +259,18 @@ OpenRCT2</div>
 
         <h2>How evolution works</h2>
         <p>
-          Each coaster is represented as a list of TD6 segment IDs. That list is both the genome the algorithm mutates and the literal track written to the final file. The evolutionary loop creates a population, scores each candidate, selects parents through tournament selection, applies crossover and mutation, and carries the strongest candidates into the next generation. Every run is seeded, so an interesting result or an interesting failure can be reproduced.
+          The original search represented each coaster as a flat list of TD6 segment IDs. The newer part-based search groups track sections such as stations and lift hills so the algorithm can preserve useful structures during mutation and crossover. The evolutionary loop creates a population, scores each candidate, selects parents through tournament selection, applies crossover and mutation, and carries the strongest candidates into the next generation. Every run is seeded, so an interesting result or an interesting failure can be reproduced.
         </p>
         <p>
-          Fitness is currently a proxy. It rewards coaster-like qualities such as length, elevation change, turn balance, and segment variety, and it applies heavy penalties to designs that cannot be built or completed. It does not yet reproduce the game's own excitement, intensity, and nausea ratings, and connecting candidate evaluation to those ratings is the next major step.
+          The first fitness model used geometric proxies for coaster quality. The current tool also estimates excitement, intensity, and nausea from simulated ride physics and can compare those estimates against the game's own ratings.
         </p>
         <p>
-          The mutation system is intentionally conservative. Slope and bank transitions are inserted as complete legal sequences, because OpenRCT2 treats them as stateful construction operations. That approach builds working tracks but cannot reach every supported piece, including steep drops. The next mutation design will ask the validator which pieces are legal at a specific point instead of choosing from a small collection of pre-built sequences.
+          The original mutation system inserted complete legal sequences for slope and bank transitions. The search now asks the validator which pieces are legal at a particular point, allowing a wider range of tracks, including steep drops.
         </p>
 
         <h2>Where it stands</h2>
         <p>
-          Today generide can evolve a Mine Train layout, export it with a valid checksum, and run it in OpenRCT2, including stations, entrances, and exits. The project has 119 passing tests, including regression tests against real rides exported from the game. Reading and writing TD6 files, reconstructing and validating geometry, and authoring a coaster in Python that runs in-game are complete. Evolution is in progress.
+          Generide can evolve a Mine Train layout, export a checksummed TD6 file, and test it in OpenRCT2. In December, a controlled comparison replayed 50 archived designs in the game, with verified train settings and station access. All 50 received ratings. The ported rating model reduced the number of unpleasant rides compared with the fitted model; the fitted model remains the default. <a href="https://github.com/joshgarlitos/generide/blob/main/docs/benchmarks/2026-12-30-verified-rating-replay/README.md">Read the experiment and its limitations.</a>
         </p>
 
         <h2>How I build it</h2>

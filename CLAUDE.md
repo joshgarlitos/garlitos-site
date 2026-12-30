@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is a personal portfolio website for Josh Garlitos, Principal Product Manager at Amazon Health. The site is a single-page static HTML website with no build process or dependencies.
+This is Josh Garlitos’s personal portfolio website. The homepage includes his current role, previous experience, and links to his project notes. The site is a single-page static HTML website with no build process or dependencies.
 
 ## Architecture
 
@@ -30,7 +30,7 @@ The homepage (`index.html`) follows this section order:
 1. Header — Name (h1), title/subtitle, and contact links (Email, LinkedIn, Notes)
 2. About — Two short professional summary paragraphs
 3. Recent Notes — Latest note(s) surfaced inline, with a "View all notes →" link to `/notes/`
-4. Experience — Amazon role timeline (with vertical dotted timeline UI) followed by prior roles as flat entries
+4. Experience — Current Biorce role, Amazon role timeline (with vertical dotted timeline UI), followed by prior roles as flat entries
 
 There is no footer on the homepage.
 
